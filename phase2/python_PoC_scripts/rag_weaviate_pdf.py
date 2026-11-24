@@ -49,7 +49,7 @@ except ImportError:
     except ImportError:
         PdfReader = None
 
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
 

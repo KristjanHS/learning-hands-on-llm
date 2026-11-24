@@ -77,6 +77,7 @@ phase2 = [
     "nomic",
     "langchain",
     "langchain-community",
+    "langchain-text-splitters",
     "langchain-nomic",
     "weaviate-client",
     "pypdf",
@@ -124,3 +125,4 @@ torch = { index = "pytorch-cu128" }
 [[tool.uv.index]]
 name = "pytorch-cu128"
 url = "https://download.pytorch.org/whl/cu128"
+explicit = true
