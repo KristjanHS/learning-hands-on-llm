@@ -28,7 +28,7 @@ from typing import List
 
 import weaviate
 from config import CHUNK_OVERLAP, CHUNK_SIZE, COLLECTION_NAME
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from weaviate.exceptions import UnexpectedStatusCodeError
 from weaviate.util import generate_uuid5
 
