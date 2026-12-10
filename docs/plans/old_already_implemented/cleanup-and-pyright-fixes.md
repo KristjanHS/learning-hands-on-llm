@@ -1,6 +1,6 @@
 # Cleanup & Pyright Zero-Error Plan
 
-**Status:** READY — staged 2026-12-10
+**Status:** ✅ SHIPPED 2026-12-10 — live Ollama check (Stage 2.5) owed
 **Goal:** `pyright` 14 errors → 0 (8 own-code files), plus the draft's open cleanups.
 **Baseline (2026-12-10):** pyright 1.1.409 = 14 errors; `ruff check` clean; `pytest` 24 passed.
 
