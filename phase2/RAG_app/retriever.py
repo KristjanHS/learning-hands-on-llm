@@ -3,7 +3,8 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 
 import weaviate
-from config import COLLECTION_NAME, DEFAULT_HYBRID_ALPHA
+
+from .config import COLLECTION_NAME, DEFAULT_HYBRID_ALPHA
 
 # ---------------------------------------------------------------------------
 # Retriever helpers

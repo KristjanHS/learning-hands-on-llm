@@ -3,7 +3,7 @@
 
 Usage
 -----
-$ python ingest_pdf.py --data-dir ./data
+$ python -m phase2.RAG_app.ingest_pdf --data-dir ./data
 
 The script will:
 1. Connect to a **local** Weaviate instance.
@@ -27,10 +27,11 @@ from datetime import datetime
 from typing import List
 
 import weaviate
-from config import CHUNK_OVERLAP, CHUNK_SIZE, COLLECTION_NAME
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from weaviate.exceptions import UnexpectedStatusCodeError
 from weaviate.util import generate_uuid5
+
+from .config import CHUNK_OVERLAP, CHUNK_SIZE, COLLECTION_NAME
 
 # Lightweight language detection
 try:
