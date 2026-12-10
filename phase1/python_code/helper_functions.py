@@ -19,18 +19,10 @@ def get_llm_response(
     num_predict: int = 100,  # Reduced default value
     stream: bool = False,
     num_ctx: int = 8192,  # context size
-) -> str | AIMessage:  # Send `prompt` to a local Ollama model and return the full reply text.
-    """
-    TESTED, WORKED in my local jupyter notebook!
-    VER 3 of local Ollama function: it uses local Ollama server via OpenAI API client.
-    This function is replacing the OpenAI get_llm_response function above.
-    It uses the OllamaLLM class from the langchain_ollama package to interact with a local Ollama
-    server.
-    Send `prompt` to a local Ollama model and return the full reply text.
-    If stream=True, the raw response is returned as a string that you can parse into JSON.
-    If stream=False, the text content of the response is returned as a string.
+) -> str | AIMessage:
+    """Send `system_prompt` + `prompt` to a local Ollama model via ``ChatOllama``.
 
-    Note: the stream=True case returns a raw JSON string, not a parsed object.
+    stream=True returns the ``AIMessage`` (the benchmark reads ``usage_metadata``); stream=False the stripped text.
     """
     llm = ChatOllama(
         model=model,
@@ -40,7 +32,6 @@ def get_llm_response(
         num_ctx=num_ctx,
     )
     messages = [SystemMessage(content=system_prompt), HumanMessage(content=prompt)]
-    # If streaming, return the raw response so the caller can parse the JSON.
     if stream:
         return llm.invoke(messages)
     else:
