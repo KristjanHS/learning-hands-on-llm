@@ -1226,6 +1226,7 @@ phase1 = [
 ]
 phase2 = [
     { name = "faiss-cpu" },
+    { name = "httpx" },
     { name = "ipython" },
     { name = "ipywidgets" },
     { name = "jupyterlab" },
@@ -1268,6 +1269,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "faiss-cpu", marker = "extra == 'phase2'" },
+    { name = "httpx", marker = "extra == 'phase2'" },
     { name = "ipykernel" },
     { name = "ipython", marker = "extra == 'phase0'" },
     { name = "ipython", marker = "extra == 'phase1'" },

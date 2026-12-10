@@ -85,6 +85,7 @@ phase2 = [
     "tqdm",
     "sentence-transformers",
     "langdetect",
+    "httpx",
 ]
 
 # `uv run` / `uv sync` install this group by default, so `uv run pytest` uses the venv's pytest + CUDA torch.
