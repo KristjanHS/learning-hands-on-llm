@@ -3,7 +3,7 @@
 Phase 1 is where the fun really starts: you host **Large Language Models locally** (inside
 WSL 2 **or** bare-metal Linux), wire them into notebooks, VS Code and Colab tunnels, then
 benchmark, profile and iterate.  Everything below is reproducible on a fresh machine and
-is distilled from ~2 400 shell history lines.
+is distilled from my shell history.
 
 > **Upstream:** Phase 0 delivered working NVIDIA drivers, CUDA 12.x and a verified
 > PyTorch wheel.  *Do **that** first.*
@@ -90,7 +90,7 @@ commented reference *and* a narrated engineering journal.
 > Re-running the blocks below on a fresh Ubuntu (WSL 2 *or* bare metal) will recreate the
 > exact environment I used while exploring local Large Language Models (LLMs), Colab
 > tunnels, LangChain integrations and VS Code AI helpers — without crawling through
-> 1 400-plus bash history lines.
+> raw bash history.
 
 ## 0. Prerequisites (system level)
 
