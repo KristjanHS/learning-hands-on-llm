@@ -10,10 +10,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import httpx  # For catching connection errors
 import requests
-from config import OLLAMA_MODEL, OLLAMA_URL
-from retriever import get_top_k
 
 from phase1.python_code.windows_ip_in_wsl import get_windows_host_ip
+
+from .config import OLLAMA_MODEL, OLLAMA_URL
+from .retriever import get_top_k
 
 # ---------- cross-encoder helpers --------------------------------------------------
 
