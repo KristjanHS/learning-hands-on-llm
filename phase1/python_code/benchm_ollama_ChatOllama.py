@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import statistics
 import time
+from typing import Any
 
 # from typing import Optional
 from helper_functions import get_llm_response
@@ -69,7 +70,7 @@ def parse_args():
     return p.parse_args()
 
 
-def _get_token_counts(response: any) -> tuple[int, int]:
+def _get_token_counts(response: Any) -> tuple[int, int]:
     """Extracts prompt and completion token counts from a LangChain AIMessage.
 
     Args:

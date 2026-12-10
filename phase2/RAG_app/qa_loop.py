@@ -167,7 +167,7 @@ def answer(
     # Use the native Ollama generate endpoint which streams newline-delimited JSON
     url = f"{base_url.rstrip('/')}/api/generate"
 
-    payload: dict[str, object] = {
+    payload: dict[str, Any] = {
         "model": model_name,
         "prompt": prompt_text,
         "stream": True,

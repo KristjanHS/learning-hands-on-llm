@@ -5,7 +5,7 @@ Helper functions for LLM and benchmarking scripts.
 
 from __future__ import annotations
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 
 
@@ -19,7 +19,7 @@ def get_llm_response(
     num_predict: int = 100,  # Reduced default value
     stream: bool = False,
     num_ctx: int = 8192,  # context size
-) -> str:  # Send `prompt` to a local Ollama model and return the full reply text.
+) -> str | AIMessage:  # Send `prompt` to a local Ollama model and return the full reply text.
     """
     TESTED, WORKED in my local jupyter notebook!
     VER 3 of local Ollama function: it uses local Ollama server via OpenAI API client.
@@ -35,14 +35,13 @@ def get_llm_response(
     llm = ChatOllama(
         model=model,
         base_url=base_url,
-        system=system_prompt,
         temperature=temperature,
         num_predict=num_predict,
         num_ctx=num_ctx,
-        streaming=stream,
     )
+    messages = [SystemMessage(content=system_prompt), HumanMessage(content=prompt)]
     # If streaming, return the raw response so the caller can parse the JSON.
     if stream:
-        return llm.invoke(prompt)
+        return llm.invoke(messages)
     else:
-        return llm.generate([[HumanMessage(content=prompt)]]).generations[0][0].text.strip()
+        return llm.generate([messages]).generations[0][0].text.strip()

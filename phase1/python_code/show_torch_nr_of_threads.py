@@ -16,8 +16,8 @@ def benchmark_matmul():
     print(f"Elapsed: {time.time() - start:.3f} s {c} ")
 
 
-torch.set_num_threads(6)
+torch.set_num_threads(6)  # pyright: ignore[reportPrivateImportUsage]
 benchmark_matmul()
 
-torch.set_num_threads(8)
+torch.set_num_threads(8)  # pyright: ignore[reportPrivateImportUsage]
 benchmark_matmul()

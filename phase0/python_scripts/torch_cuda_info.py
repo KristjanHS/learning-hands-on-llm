@@ -7,7 +7,7 @@ import torch
 # import xformers
 # print("xformers:", xformers.__version__)
 
-print("Torch:", torch.__version__, torch.version.cuda)
+print("Torch:", torch.__version__, torch.version.cuda)  # pyright: ignore[reportAttributeAccessIssue]
 print(
     "GPU visible:",
     torch.cuda.is_available(),
