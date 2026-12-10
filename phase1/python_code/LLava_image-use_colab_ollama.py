@@ -10,7 +10,7 @@ The code sends an image to the LLaVA model and retrieves a description of the im
 
 from __future__ import annotations
 
-from ollama import Client
+from ollama import Client, ResponseError
 
 from phase1.python_code.overlay_settings import read_setting
 
@@ -32,8 +32,9 @@ message = {
 # Use the ollama.chat function to send the image and retrieve the description.
 try:
     response = ollama_client.chat(model="llava:13b", messages=[message])  # Specify LLaVA model size and version hosted
-except ollama_client.ResponseError as e:
+except ResponseError as e:
     print("Error:", e.error)
+    raise SystemExit(1)
 
 # Print the model's description of the image
 response = response["message"]["content"]

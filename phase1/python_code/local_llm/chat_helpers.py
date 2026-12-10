@@ -8,7 +8,7 @@ import csv
 import os
 
 from dotenv import load_dotenv
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 from openai import OpenAI
 
@@ -58,12 +58,10 @@ def get_llm_response(
     llm = ChatOllama(
         model=model,
         base_url=base_url,
-        system=system_prompt,
         temperature=temperature,
-        streaming=False,
     )
-    message: AIMessage = llm.invoke(prompt)
-    return message.content.strip() + "\n VER 3 WORKS!"
+    message: AIMessage = llm.invoke([SystemMessage(content=system_prompt), HumanMessage(content=prompt)])
+    return str(message.content).strip() + "\n VER 3 WORKS!"
 
 
 def get_chat_completion(prompt, history):
