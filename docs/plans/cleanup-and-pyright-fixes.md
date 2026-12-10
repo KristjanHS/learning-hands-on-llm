@@ -4,7 +4,7 @@
 **Goal:** `pyright` 14 errors → 0 (8 own-code files), plus the draft's open cleanups.
 **Baseline (2026-12-10):** pyright 1.1.409 = 14 errors; `ruff check` clean; `pytest` 24 passed.
 
-All commands run from the repo root. One stage = one commit. Stages 2.4, 2.5, 3.1 wait on `## [USER DECISION]`.
+All commands run from the repo root. One stage = one commit. D1–D4 were ruled 2026-12-10 (`## Rulings`); no stage is gated.
 
 ## Stage 1 — config and cosmetics
 
@@ -40,20 +40,22 @@ All commands run from the repo root. One stage = one commit. Stages 2.4, 2.5, 3.
 - Change: `from ollama import Client, ResponseError`; `except ResponseError as e:`; after the print add `raise SystemExit(1)`.
 - Verify: `uv run pyright phase1/python_code/LLava_image-use_colab_ollama.py`
 
-### Stage 2.4 — torch stub false positives (4 errors) — needs D2
+### Stage 2.4 — torch stub false positives (4 errors) — D2 ruled
 - Files: `phase0/python_scripts/torch_cuda_info.py:10`, `phase1/python_code/check_torch_threads.py:15`, `phase1/python_code/show_torch_nr_of_threads.py:19,22`
-- Change: apply the D2 ruling to these four lines (`torch.version.cuda`, `get_num_threads`, `set_num_threads`).
+- Change: per-line `# pyright: ignore[<rule>]` naming the reported rule on each of these four lines (`torch.version.cuda`, `get_num_threads`, `set_num_threads`). No pyright config file.
 - Verify: `uv run pyright phase0/python_scripts/torch_cuda_info.py phase1/python_code/check_torch_threads.py phase1/python_code/show_torch_nr_of_threads.py`
 
-### Stage 2.5 — `ChatOllama` helper calls (6 errors) — needs D1
+### Stage 2.5 — `ChatOllama` helper calls (6 errors) — D1 ruled
 - Files: `phase1/python_code/helper_functions.py`, `phase1/python_code/local_llm/chat_helpers.py`
-- Change: apply the D1 ruling to the `system=` / `streaming=` kwargs (ignored at runtime: `extra="ignore"`).
+- Change: remove the `system=` / `streaming=` kwargs from both `ChatOllama(...)` calls (ignored at runtime: `extra="ignore"`). Wire `system_prompt` in for real: both helpers send it as a leading `SystemMessage` ahead of the user message. Dropping `streaming=` changes nothing at runtime; leave each function's own `stream` handling as it is.
+- Behaviour change (intended): model output now follows the system prompt, so benchmark output differs from before.
+- Live check: with Ollama reachable, call each helper once with a distinctive system prompt (e.g. "Reply only with the word PONG") and confirm the reply obeys it; record the output in the commit message. Ollama unreachable → commit on the pyright gate and list the live check as owed in the Stage 4 report.
 - Change: `helper_functions.get_llm_response` return type → `str | AIMessage`; `chat_helpers.py:66` → `str(message.content).strip()`.
 - Verify: `uv run pyright phase1/python_code/helper_functions.py phase1/python_code/local_llm/chat_helpers.py phase1/python_code/benchm_ollama_ChatOllama.py`
 
 ## Stage 3 — package imports
 
-### Stage 3.1 — relative imports in `phase2/RAG_app` — needs D3
+### Stage 3.1 — relative imports in `phase2/RAG_app` — D3 ruled: do it
 - Files: `phase2/RAG_app/{delete_collection,ingest_pdf,qa_loop,retriever}.py`
 - Change: `from config import` → `from .config import` (4 files); `qa_loop.py:14` `from retriever import` → `from .retriever import`.
 - Change: `ingest_pdf.py:6` usage line → `python -m phase2.RAG_app.ingest_pdf --data-dir ./data`.
@@ -67,9 +69,9 @@ All commands run from the repo root. One stage = one commit. Stages 2.4, 2.5, 3.
 - Verify: `uv run pyright && uv run ruff check --no-cache . && uv run pytest`
 - Expect: `0 errors`, `All checks passed!`, `24 passed`.
 
-## [USER DECISION]
+## Rulings (2026-12-10, user)
 
-- **D1** `system_prompt` never reaches Ollama in either helper (kwarg silently ignored). Delete the dead `system=`/`streaming=` kwargs (no behaviour change), or wire the prompt in as a `SystemMessage` (changes benchmark output, needs a live Ollama to check)? Default: delete the dead kwargs.
-- **D2** Torch stub false positives: per-line `# pyright: ignore[<rule>]` on the four lines, or turn the rules off in a new pyright config? Default: per-line ignores, no config file.
-- **D3** Relative imports stop `python qa_loop.py` working from inside `phase2/RAG_app/` (becomes `python -m phase2.RAG_app.qa_loop` from the repo root); pyright does not need this change. Do it, or drop Stage 3.1? Default: do it.
-- **D4** The draft parked secret rotation (Gemini, Nomic, Weaviate) as a manual action. Already done, or still owed? Default: not tracked in this plan.
+- **D1** Wire the prompt in as a `SystemMessage` (not the delete-only default). Benchmark output changes; live Ollama check per Stage 2.5.
+- **D2** Per-line `# pyright: ignore[<rule>]` on the four torch lines; no pyright config file.
+- **D3** Do Stage 3.1. `python qa_loop.py` from inside `phase2/RAG_app/` stops working; run `python -m phase2.RAG_app.qa_loop` from the repo root.
+- **D4** Secret rotation (Gemini, Nomic, Weaviate) is already done. Nothing owed; not tracked here.
