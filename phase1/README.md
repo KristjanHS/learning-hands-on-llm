@@ -224,8 +224,7 @@ Good for quick tests without polluting the host env.
 ```bash
 sudo apt install -y build-essential cmake git ninja-build pkg-config
 cd ~/projects && git clone https://github.com/ggml-org/llama.cpp.git
-cd llama.cpp && git pull      # ensure
- Feb-2025 commit
+cd llama.cpp && git pull      # ensure an early-2025 or newer revision
 cmake -S . -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86
 cmake --build build -j$(nproc)
 
