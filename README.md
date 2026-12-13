@@ -25,7 +25,7 @@ The phase extras are cumulative, so `--extra phase2` also installs what phase 0 
 | [phase1](phase1/README.md) | Ollama and Oobabooga run locally, throughput benchmarks, Colab tunnels, AI coding assistants in VS Code |
 | [phase2](phase2/README.md) | Local RAG: FAISS and Weaviate proofs of concept, then a PDF ingest and Q&A app on Ollama |
 
-Notebooks are in `phase0/notebooks/`, `phase1/jupyter_notebooks/` and `phase1/colab_notebooks/`. The phase 2 scripts are in `phase2/python_PoC_scripts/` and `phase2/RAG_app/`.
+Notebooks are in `phase0/notebooks/` and `phase1/colab_notebooks/`. The phase 2 scripts are in `phase2/python_PoC_scripts/` and `phase2/RAG_app/`.
 
 `skills/` has two Claude Code skills. `install-skill` installs a skill from a GitHub URL; `llm-security-auditor` checks a skill or plugin for prompt-injection threats.
 
