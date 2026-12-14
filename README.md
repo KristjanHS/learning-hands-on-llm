@@ -52,9 +52,9 @@ CI (`.github/workflows/python-lint-test.yml`) runs `ruff check`, `ruff format --
 ## Limitations
 
 - This is a learning log, not a product: `pyproject.toml` installs no package, and phase 0 is exploratory and rough on purpose.
-- The phase READMEs record the setup as it was then. Their version numbers (Python 3.11, PyTorch 2.5.1 + cu121) and directory trees do not all match the root `pyproject.toml` or the current folders.
+- The phase READMEs record the setup as it was then. Their version numbers (Python 3.11, PyTorch 2.5.1 + cu121) do not all match the root `pyproject.toml`.
 - The torch pin is a CUDA 12.8 wheel, and the PyTorch tuning notes in phase 1 are for an RTX 3070 ([torch_optimized_on_RTX3070.md](phase1/torch_optimized_on_RTX3070.md)).
-- Python 3.12 only: torch 2.7.1 has no wheel for 3.14.
+- Use Python 3.12, the version CI runs: torch 2.7.1 has no wheel for 3.14.
 
 ## License
 

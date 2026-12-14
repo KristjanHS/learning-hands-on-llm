@@ -1,19 +1,21 @@
 # Phase 2 — Local RAG Experimentation
 
-This phase focuses on building and experimenting with a local Retrieval-Augmented Generation (RAG) pipeline. The goal is to use the `nomic-embed-text` model for creating text embeddings and FAISS for efficient similarity search.
+Retrieval-Augmented Generation (RAG) on a local machine: FAISS and Weaviate proofs of concept first, then a PDF ingest and Q&A app on Ollama.
 
 ## Directory Layout
 
 ```text
 phase2/
-├── data/                     # Sample data for the RAG pipeline
-├── notebooks/                # Jupyter notebooks for experimentation
-├── python_code/              # Python scripts for the RAG pipeline
-└── tests/                    # Tests for the RAG pipeline
+├── python_PoC_scripts/       # FAISS and Weaviate proofs of concept
+├── RAG_app/                  # PDF ingest and Q&A loop
+├── docker/                   # Weaviate compose file and model notes
+├── batch_and_shell/          # Shell startup guide
+├── Continue_AI_coder/        # Continue (VS Code) config
+└── tests/                    # pytest tests
 ```
 
 ## Key Components
 
-- **Embedding Model**: `nomic-embed-text` for creating high-quality text embeddings.
-- **Vector Store**: FAISS for efficient storage and retrieval of text embeddings.
-- **RAG Pipeline**: A Python script that demonstrates how to load data, create embeddings, and perform similarity search.
+- `python_PoC_scripts/rag_FAISS.py`: embeds text with `nomic-embed-text-v1.5`, stores it in FAISS and runs a similarity search.
+- `RAG_app/ingest_pdf.py`: splits PDFs into chunks and upserts them into a local Weaviate.
+- `RAG_app/qa_loop.py`: answers questions in the console from the retrieved chunks, using an Ollama model.

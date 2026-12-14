@@ -1,6 +1,6 @@
 # phase 0 — WSL 2 + GPU Setup for LLM python development & First Experiments
 
-This document distills **all meaningful commands** from my very first try‑everything session into a clear, replayable reference *and* a narrated journal.  It replaces the raw, unfiltered `~/.bash_history` with something concise and educational.
+These are the commands that mattered from my very first try‑everything session, distilled from `~/.bash_history` and annotated.
 
 > **Tip for future me:** every command block below can be copy‑pasted straight into a fresh WSL Ubuntu install to reproduce the same environment.
 
@@ -9,17 +9,17 @@ This document distills **all meaningful commands** from my very first try‑ever
 ## Files in this phase 0
 
 ```
-stage0/
+phase0/
 ├── notebooks/               # GPU/Jupyter test notebooks
-├── batch_and_shell/         # Torch, path, rich, cwd scripts
+├── batch_and_shell/         # small shell script
 ├── cuda/                    # CUDA C++ source (device query etc.)
 ├── bin/                     # Compiled CUDA output (gitignored)
-├── logs/                    # Setup logs and dependency files
-├── python_code/             # first python scripts
+├── logs/                    # Setup log
+├── python_scripts/          # Torch, path, rich, cwd scripts
 ├── tests/                   # first asserts in python
 ```
 
-These are exploratory, rough, and deliberately not yet organized into "final" code. They're meant to track the **first working probes** into Python, CUDA, and Jupyter integration on WSL.
+These are the **first working probes** into Python, CUDA, and Jupyter on WSL: exploratory, rough, and deliberately not organized into "final" code.
 
 ---
 
@@ -114,7 +114,7 @@ sudo mv cuda-wsl-ubuntu.pin /etc/apt/preferences.d/cuda-repository-pin-600
 # key + repo
 sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/3bf863cc.pub \
-  | sudo tee /etc/apt/keyrings/cuda-archive-keyring.gpg > /dev/null
+  | gpg --dearmor | sudo tee /etc/apt/keyrings/cuda-archive-keyring.gpg > /dev/null
 
 echo "deb [signed-by=/etc/apt/keyrings/cuda-archive-keyring.gpg] \
 https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/ /" \
@@ -180,6 +180,7 @@ In VS Code (Remote WSL), open `phase0-check`, create a notebook, and select th
 ## 10  First CUDA kernel (C++)
 
 ```bash
+mkdir -p bin
 nvcc cuda/test_WSL_Cuda_devicecount.cu -o bin/test_WSL_Cuda_devicecount
 ./bin/test_WSL_Cuda_devicecount
 ```
@@ -206,13 +207,7 @@ __pycache__/
 .venv/
 GIT
 
-git add .gitignore stage0/ *.cu *.py *.ipynb *.sh requirements.txt
+git add .gitignore phase0/
 git commit -m "Stage 0 setup: WSL GPU, CUDA 12.5, PyTorch 2.5.1, first kernels and notebooks"
 git push -u origin main
 ```
-
----
-
-### End of Stage 0
-
-Everything above is now canonical history — messy in the real‑time log, but **clean, grouped, and explained** here.

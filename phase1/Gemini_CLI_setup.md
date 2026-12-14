@@ -1,12 +1,14 @@
 # Gemini CLI chat — WSL 2 Setup Guide (Phase 1 Companion)
 
-This document distills the raw shell history from *phase 1* into a **clean, replay‑able reference** for installing and using Google’s **Gemini CLI chat** inside Ubuntu on WSL 2.  The structure mirrors the style of the existing `README.md` files for Phase 0 and Phase 1 so you can drop it straight into the repo.
+This document distills the raw shell history from *phase 1* into a **clean, replay‑able reference** for installing and using Google’s **Gemini CLI chat** inside Ubuntu on WSL 2.
 
-> **Why Gemini CLI chat?**
+**Why Gemini CLI chat?**
+
 * It puts Gemini 2.5 Pro (and newer) models directly in your terminal, supports ReAct loops with your local tools, and integrates with VS Code & shell scripts — all without leaving WSL 2.
 * CLI offers a higher FREE daily quota (up to 1,000 requests) compared to Gemini Code Assist, while still able to run the changes across the project the AGENTIC way.
 
-**If you want to ensure the Agentic CLI always uses Gemini Pro and does not fall back to Gemini Flash:
+**If you want to ensure the Agentic CLI always uses Gemini Pro and does not fall back to Gemini Flash:**
+
 * Switch to "Direct API Mode" in Agentic CLI (after /auth): provide Gemini API Key to CLI through your project .env file.
 
 ---
@@ -55,7 +57,7 @@ They are complementary tools, not interchangeable. The IDE is for **developing a
 # Phase 0 & Phase 1 prerequisites satisfied (GPU, CUDA, Python, etc.)
 
 # Google Cloud account with Gemini Code Assist enabled
-# A GCP project + billing (free individual tier works)
+# A GCP project + billing (Gemini CLI no longer has a free individual tier)
 ```
 
 You **don’t** need a GPU for Gemini CLI itself, but if you plan on local model work you’ll want the Phase 1 CUDA stack.
@@ -74,14 +76,15 @@ sudo npm install -g @google/gemini-cli
 
 # 3  Log in to Google Cloud and set project / region
 gcloud auth login                # opens browser
-PROJECT_ID="my‑gemini‑lab"
+gcloud auth application-default login   # ADC credentials for Vertex AI
+PROJECT_ID="my-gemini-lab"
 gcloud config set project $PROJECT_ID
 gcloud services enable aiplatform.googleapis.com
 gcloud config set ai/region europe-north1  # pick a supported region
 
 # 4  Run the CLI
 gemini --version                 # sanity check
-gemini chat -m gemini-1.5-pro-preview
+gemini
 ```
 
 > **Ad‑hoc usage:** `npx @google/gemini-cli` works without a global install.
@@ -149,11 +152,12 @@ sudo apt-get update && sudo apt-get install -y google-cloud-cli
 Then authenticate and choose a project:
 
 ```bash
-# Browser login (creates ADC credentials)
+# Browser login, then the ADC credentials
 gcloud auth login
+gcloud auth application-default login
 
 # Pick or create a project
-gcloud projects create my‑gemini‑lab --set-as-default  # if new
+gcloud projects create my-gemini-lab --set-as-default  # if new
 
 # Enable Vertex AI
 gcloud services enable aiplatform.googleapis.com
@@ -167,14 +171,11 @@ gcloud config set ai/region europe-north1
 ## 5  First commands
 
 ```bash
-# Check models you can access
-gemini models list
-
-# Chat REPL with the default model
-gemini chat -m gemini-1.5-pro-preview
+# Chat REPL with the default model; type /model inside it to change the model
+gemini
 
 # One‑liner completion
-echo "Write a haiku about WSL" | gemini prompt -m gemini-1.5-pro-preview
+gemini -p "Write a haiku about WSL"
 ```
 
 Gemini CLI supports **ReAct loops**: give it goals like *“add unit tests for my project”* and it will plan actions, run shell commands, edit files and ask for confirmation.
@@ -197,8 +198,8 @@ sudo npm uninstall -g @google/gemini-cli
 
 | Symptom                              | Fix                                                                                     |
 | ------------------------------------ | --------------------------------------------------------------------------------------- |
-| `gemini: command not found`          | Ensure `npm bin -g` (usually `/usr/local/bin`) is on `$PATH`.                           |
-| `Error: no ADC credentials`          | Run `gcloud auth login` again or `gcloud auth application-default login`.               |
+| `gemini: command not found`          | Ensure the `bin` folder under `npm prefix -g` is on `$PATH`.                            |
+| `Error: no ADC credentials`          | Run `gcloud auth application-default login`.                                             |
 | `PERMISSION_DENIED` when calling API | Verify billing is enabled **and** `aiplatform.googleapis.com` is active on the project. |
 | CLI hangs inside VS Code             | Try `wsl.exe --shutdown`, then relaunch VS Code Remote or run from a plain WSL shell.   |
 
@@ -209,9 +210,3 @@ sudo npm uninstall -g @google/gemini-cli
 * Official docs: [https://cloud.google.com/gemini/docs/codeassist/gemini-cli](https://cloud.google.com/gemini/docs/codeassist/gemini-cli)
 * GitHub repo: [https://github.com/google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)
 * Announcement blog: [https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-cli](https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-cli)
-
----
-
-### End of Gemini CLI Guide
-
-You now have a reproducible, **one‑file** recipe to bring Gemini to your WSL 2 terminal.  Happy hacking!

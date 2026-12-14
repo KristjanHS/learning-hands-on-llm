@@ -20,7 +20,10 @@ with torch.cuda.amp.autocast(dtype=torch.float16):
     predictions = compiled_model(inputs)            # warm-up
 
 # optional: persist the compiled kernels on disk, for faster startups next time
-torch.compiler.save_cache_artifacts("rtx3070_cache")    # CUDA 2.7+ only
+artifacts, _ = torch.compiler.save_cache_artifacts()    # bytes; PyTorch 2.7+ only
+with open("rtx3070_cache", "wb") as f:
+    f.write(artifacts)
+# next start: torch.compiler.load_cache_artifacts(open("rtx3070_cache", "rb").read())
 ```
 
 ---
