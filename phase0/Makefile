@@ -1,9 +1,8 @@
 # ----------- Makefile for phase0-check (Stage 0) -----------
 
 # Python & environment (run from phase0/: `make -C phase0 <target>`)
-VENV := $(CURDIR)/.venv
+VENV := $(CURDIR)/../.venv
 PYTHON := $(VENV)/bin/python
-PYTHON_EXECUTABLE ?= python3
 
 # Default: help
 .DEFAULT_GOAL := help
@@ -14,10 +13,8 @@ help:  ## Show available commands
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?##"}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-venv:  ## Create and activate virtual environment
-	$(PYTHON_EXECUTABLE) -m venv $(VENV)
-	$(VENV)/bin/pip install --upgrade pip
-	$(VENV)/bin/pip install -r requirements.txt
+venv:  ## Create the repo-root venv (torch, pytest, phase0 extras)
+	cd .. && uv sync --inexact --python 3.12 --extra phase0
 
 check-venv:
 	@test -d $(VENV) || (echo "❌ Virtual environment not found. Run \`make venv\` first." && exit 1)
