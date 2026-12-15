@@ -14,7 +14,7 @@ benchmark them.  The setup commands below are distilled from my shell history.
 ```text
 phase1/
 ├── python_code/              # Python helpers, LangChain wrappers, benchmarks
-├── jupyter_notebooks/        # Local Jupyter experiments
+├── jupyter_notebooks/        # One empty HTML file, no notebooks
 ├── colab_notebooks/          # Colab -> local tunnel examples
 ├── batch_and_shell/          # *.sh, *.bat utilities
 ├── tests/                    # pytest tests

@@ -1,12 +1,15 @@
 # learning-hands-on-llm
 
 Notebooks and scripts from learning to run LLMs on a local GPU, kept as a replayable record of what worked.
+The phase 2 RAG app grew into its own project, [kri-local-rag](https://github.com/KristjanHS/kri-local-rag).
 
 [![Lint and Test](https://github.com/KristjanHS/learning-hands-on-llm/actions/workflows/python-lint-test.yml/badge.svg)](https://github.com/KristjanHS/learning-hands-on-llm/actions/workflows/python-lint-test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## Quick start
 
 You need Python 3.12 and [uv](https://docs.astral.sh/uv/). An NVIDIA GPU is optional; `pyproject.toml` pins torch to `2.7.1+cu128`.
+
+It was built and run on Ubuntu under WSL 2, and CI runs on Ubuntu. The torch pin has Linux and Windows wheels but none for macOS, so `uv sync` fails on a Mac. Native Windows is not tested, and the shell scripts need bash.
 
 ```bash
 git clone https://github.com/KristjanHS/learning-hands-on-llm
@@ -39,7 +42,6 @@ One root `pyproject.toml` holds a dependency extra per phase and pulls torch fro
 I wrote the phase 0 and phase 1 READMEs from my shell history, so each command block can be replayed on a fresh WSL Ubuntu install. Committing early, even messy work, kept that learning path.
 From phase 1 on I coded with AI assistants, and their configs stay tracked: Gemini CLI ([setup guide](phase1/Gemini_CLI_setup.md), `.gemini/`), Continue (`phase2/Continue_AI_coder/`) and Claude Code (`.claude/`).
 The later cleanup (Ruff in place of black and flake8, pyright fixes) followed written plans in [docs/plans/old_already_implemented/](docs/plans/old_already_implemented/). The Claude Code setup is published as [claudeconf](https://github.com/KristjanHS/claudeconf).
-Phase 2's RAG app grew into its own project, [kri-local-rag](https://github.com/KristjanHS/kri-local-rag).
 
 ## Tests
 

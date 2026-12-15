@@ -1,9 +1,9 @@
 # ----------- Makefile for phase0-check (Stage 0) -----------
 
-# Python & environment
+# Python & environment (run from phase0/: `make -C phase0 <target>`)
+VENV := $(CURDIR)/.venv
 PYTHON := $(VENV)/bin/python
 PYTHON_EXECUTABLE ?= python3
-VENV := $(CURDIR)/.venv
 
 # Default: help
 .DEFAULT_GOAL := help
@@ -23,20 +23,21 @@ check-venv:
 	@test -d $(VENV) || (echo "❌ Virtual environment not found. Run \`make venv\` first." && exit 1)
 
 gpu-check: check-venv  ## Run GPU availability test
-	$(PYTHON) stage0/scripts/test_torch_gpu.py
+	$(PYTHON) -m pytest tests/test_torch_gpu.py
 
 python-path:  ## Print the detected Python path
-	$(PYTHON) stage0/scripts/test_WSL_python_path.py
+	$(PYTHON) python_scripts/show_WSL_python_path.py
 
 cuda-devicecount:  check-venv  ## Run compiled CUDA binary (detect device count)
-	./stage0/bin/test_WSL_Cuda_devicecount
+	./bin/test_WSL_Cuda_devicecount
 
 cuda-compile:  check-venv ## Recompile CUDA test binary
-	nvcc phase0/cuda/test_WSL_Cuda_devicecount.cu -o stage0/bin/test_WSL_Cuda_devicecount
+	mkdir -p bin
+	nvcc cuda/test_WSL_Cuda_devicecount.cu -o bin/test_WSL_Cuda_devicecount
 
 jupyter:  check-venv ## Start Jupyter Notebook server
 	$(VENV)/bin/jupyter notebook
 
 clean:  ## Remove compiled files and cache
 	rm -rf __pycache__ */__pycache__ *.pyc *.o *.out
-	rm -f stage0/bin/test_WSL_Cuda_devicecount
+	rm -f bin/test_WSL_Cuda_devicecount

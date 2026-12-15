@@ -17,12 +17,6 @@ This document distills the raw shell history from *phase 1* into a **clean, re
 
 Gemini CLI's Agentic Mode cannot replicate the safe, complex, multi-file refactoring of the IDE's Gemini Code Assist. They operate on fundamentally different principles.
 
-### The Analogy: The Resident Surgeon vs. The Remote-Controlled Robot
-
-*   **Gemini Code Assist (IDE) is the Resident Surgeon:** It lives inside the operating room (the IDE). It has a deep, semantic understanding of the patient's anatomy (your code's structure via AST). When it makes a change, it uses precise, specialized surgical tools (the IDE's safe refactoring engine).
-
-*   **Gemini CLI Agent is the Remote-Controlled Robot:** It operates from outside the room, looking in through a camera (the shell). It explores by running commands (`ls`, `cat`). When it makes a change, it uses powerful but general-purpose tools from its toolkit (`sed`, `awk`, file overwrites), which are riskier and lack surgical precision.
-
 ### Key Differences at a Glance
 
 | Feature | Gemini Code Assist (IDE) | Gemini CLI (Agentic Mode) |
